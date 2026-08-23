@@ -1,0 +1,3 @@
+package sqlite_test
+import("context";"testing";"github.com/VanceMichael/harborflow/internal/domain";"github.com/VanceMichael/harborflow/internal/testsupport";"github.com/google/uuid")
+func TestReferenceValidationRequiresPort(t *testing.T){f:=testsupport.New(t);r:=domain.StressRun{ID:uuid.NewString(),PortID:f.Port.ID,State:domain.RunRunning,Version:1,StartsAt:f.Now,CreatedBy:f.User.ID,CreatedAt:f.Now};f.Store.InsertRun(context.Background(),r);if err:=f.Store.ValidateReference(context.Background(),"stress_runs",r.ID,uuid.NewString());err==nil{t.Fatal("foreign reference accepted")}}
