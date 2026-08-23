@@ -1,0 +1,3 @@
+package sqlite_test
+import("context";"testing";"github.com/VanceMichael/harborflow/internal/domain";"github.com/VanceMichael/harborflow/internal/testsupport";"github.com/google/uuid")
+func TestPortMetricsExcludeCompletedRuns(t *testing.T){f:=testsupport.New(t);f.Store.InsertRun(context.Background(),domain.StressRun{ID:uuid.NewString(),PortID:f.Port.ID,State:domain.RunCompleted,Version:1,StartsAt:f.Now,CreatedBy:"x",CreatedAt:f.Now});m,err:=f.Store.PortMetrics(context.Background(),f.Port.ID);if err!=nil{t.Fatal(err)};if m.OpenRuns!=0{t.Fatalf("open runs=%d",m.OpenRuns)}}
