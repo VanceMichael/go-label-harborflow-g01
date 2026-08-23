@@ -1,0 +1,3 @@
+package incident_test
+import("testing";"github.com/VanceMichael/harborflow/internal/domain";"github.com/VanceMichael/harborflow/internal/incident")
+func TestAcknowledgedIncidentCannotClose(t *testing.T){r:=incident.Resolution{ResponderID:"r",Summary:"done",EvidenceKeys:[]string{"e"},ResolvedAt:"now"};if err:=incident.CanClose(domain.IncidentAcknowledged,r);err==nil{t.Fatal("acknowledged incident closed")}}
