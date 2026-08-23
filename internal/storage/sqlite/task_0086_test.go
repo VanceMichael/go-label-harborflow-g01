@@ -1,0 +1,3 @@
+package sqlite_test
+import("context";"testing";"github.com/VanceMichael/harborflow/internal/domain";"github.com/VanceMichael/harborflow/internal/testsupport";"github.com/google/uuid")
+func TestCountRowsIsPortScoped(t *testing.T){f:=testsupport.New(t);other:=domain.Port{ID:uuid.NewString(),Code:"O",Name:"Other",Timezone:"UTC",CreatedAt:f.Now};f.Store.InsertPort(context.Background(),other);f.Store.InsertRun(context.Background(),domain.StressRun{ID:uuid.NewString(),PortID:other.ID,State:domain.RunRunning,Version:1,StartsAt:f.Now,CreatedBy:"x",CreatedAt:f.Now});n,err:=f.Store.CountRows(context.Background(),"stress_runs",f.Port.ID);if err!=nil{t.Fatal(err)};if n!=0{t.Fatalf("foreign rows=%d",n)}}
